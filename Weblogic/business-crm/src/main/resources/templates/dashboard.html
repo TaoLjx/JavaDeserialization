@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM系统 — 工作台</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:"Microsoft YaHei",sans-serif; background:#f0f2f5; }
+        .header { background:#1a3a5c; color:#fff; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+        .header h1 { font-size:18px; }
+        .header .user { font-size:13px; color:#aac; }
+        .nav { background:#fff; padding:0 24px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+        .nav a { display:inline-block; padding:12px 18px; color:#333; text-decoration:none; font-size:13px; border-bottom:2px solid transparent; }
+        .nav a:hover, .nav a.active { color:#1a3a5c; border-bottom-color:#1a3a5c; }
+        .container { max-width:1200px; margin:20px auto; padding:0 20px; }
+        .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+        .stat-card { background:#fff; border-radius:4px; padding:20px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+        .stat-card .num { font-size:26px; font-weight:bold; color:#1a3a5c; }
+        .stat-card .label { font-size:12px; color:#999; margin-top:4px; }
+        .card { background:#fff; border-radius:4px; padding:20px; margin-top:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+        .card h3 { font-size:15px; color:#1a3a5c; margin-bottom:12px; }
+        table { width:100%; border-collapse:collapse; }
+        th,td { text-align:left; padding:8px 12px; border-bottom:1px solid #f0f0f0; font-size:13px; }
+        th { background:#fafafa; color:#555; font-weight:500; }
+        .tag { display:inline-block; padding:2px 8px; border-radius:2px; font-size:11px; }
+        .tag-ok { background:#f6ffed; color:#52c41a; border:1px solid #b7eb8f; }
+        .tag-warn { background:#fffbe6; color:#faad14; border:1px solid #ffe58f; }
+        .endpoint-section { margin-top:20px; }
+        .endpoint-item { background:#f9f9f9; padding:6px 12px; margin:4px 0; border-left:3px solid #ddd; font-family:monospace; font-size:12px; }
+        .vuln-hint { color:#ff4d4f; font-size:11px; margin-left:8px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CRM 客户关系管理系统</h1>
+        <span class="user">管理员 (admin) | 最后登录: 2024-01-15 09:30</span>
+    </div>
+    <div class="nav">
+        <a href="/dashboard" class="active">工作台</a>
+        <a href="#">客户管理</a>
+        <a href="#">订单管理</a>
+        <a href="#">报表中心</a>
+        <a href="#">数据同步</a>
+        <a href="#">系统设置</a>
+    </div>
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card"><div class="num">1,286</div><div class="label">客户总数</div></div>
+            <div class="stat-card"><div class="num">358</div><div class="label">本月新增</div></div>
+            <div class="stat-card"><div class="num">¥12.8M</div><div class="label">本月销售额</div></div>
+            <div class="stat-card"><div class="num">96.7%</div><div class="label">客户满意度</div></div>
+        </div>
+        <div class="card">
+            <h3>最近订单</h3>
+            <table>
+                <tr><th>订单号</th><th>客户</th><th>金额</th><th>状态</th></tr>
+                <tr><td>ORD-2024-001</td><td>张三</td><td>¥128,000</td><td><span class="tag tag-ok">已完成</span></td></tr>
+                <tr><td>ORD-2024-002</td><td>李四</td><td>¥45,000</td><td><span class="tag tag-warn">处理中</span></td></tr>
+            </table>
+        </div>
+        <div class="card endpoint-section">
+            <h3>系统API端点 <span style="color:#999;font-size:12px;font-weight:normal;">(内部)</span></h3>
+            <div class="endpoint-item">GET  /api/customers</div>
+            <div class="endpoint-item">POST /api/customers</div>
+            <div class="endpoint-item">GET  /api/orders</div>
+            <div class="endpoint-item">POST /api/reports/template <span class="vuln-hint">[报表模板]</span></div>
+            <div class="endpoint-item">POST /api/data/sync <span class="vuln-hint">[数据同步]</span></div>
+            <div class="endpoint-item">POST /api/system/test-ldap <span class="vuln-hint">[LDAP配置]</span></div>
+        </div>
+    </div>
+</body>
+</html>

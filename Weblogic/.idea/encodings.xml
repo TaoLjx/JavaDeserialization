@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/business-crm/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/demo-cve-2017-10271/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/demo-cve-2017-3248/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/demo-cve-2019-2725/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/demo-cve-2020-2555/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/demo-cve-2023-21839/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

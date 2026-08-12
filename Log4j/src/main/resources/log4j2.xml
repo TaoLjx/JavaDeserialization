@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <!--
+                %msg{lookups} = 显式开启消息中的 ${...} 查找
+                这就是 Log4Shell 漏洞的核心前提
+                在 2.14.1 中即使不加 {lookups} 也会处理, 这里显式开启以确保触发
+            -->
+            <PatternLayout pattern="[%d{HH:mm:ss.SSS}] [%t] %-5level %logger{36} - %msg{lookups}%n"/>
+        </Console>
+
+        <!-- 文件 Appender -->
+        <RollingFile name="OrderFile"
+                     fileName="logs/order-system.log"
+                     filePattern="logs/order-system-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="[%d{yyyy-MM-dd HH:mm:ss.SSS}] [%t] %-5level %logger - %msg{lookups}%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+                <TimeBasedTriggeringPolicy interval="1"/>
+            </Policies>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="order" level="INFO" additivity="true">
+            <AppenderRef ref="OrderFile"/>
+        </Logger>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>

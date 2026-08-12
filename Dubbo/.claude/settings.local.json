@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -pl common clean compile -DskipTests)",
+      "Bash(mvn -pl common clean install -DskipTests)",
+      "Bash(mvn clean *)",
+      "Bash(mvn -pl CVE-2019-17564/vuln clean compile -DskipTests)",
+      "Bash(mvn -pl CVE-2019-17564/vuln dependency:resolve -U)",
+      "WebFetch(domain:repo1.maven.org)",
+      "Bash(mvn -pl CVE-2021-43297/vuln dependency:resolve -U)",
+      "Bash(mvn -pl CVE-2023-23638/vuln dependency:resolve -U)",
+      "Bash(mvn -pl CVE-2021-43297/vuln,CVE-2023-23638/vuln clean compile -DskipTests)",
+      "Bash(mvn -pl CVE-2019-17564/vuln,CVE-2020-1948/vuln,CVE-2021-25641/vuln,CVE-2021-30179/vuln,CVE-2021-30180/vuln,CVE-2021-30181/vuln,CVE-2021-43297/vuln,CVE-2023-23638/vuln clean compile -DskipTests)"
+    ]
+  }
+}

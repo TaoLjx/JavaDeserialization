@@ -1,0 +1,24 @@
+version: '3.8'
+
+# WebLogic 10.3.6.0 — vulnerable to CVE-2015-4852 and CVE-2017-3506
+#
+# Primary image:  vulhub/weblogic:10.3.6.0-2017
+# Fallback:       ismaleiva90/weblogic:10.3.6 (if above is unavailable)
+# Build locally:  docker build -t weblogic:10.3.6.0 . (see Dockerfile)
+
+services:
+  weblogic:
+    image: vulhub/weblogic:10.3.6.0-2017
+    container_name: weblogic-cve
+    ports:
+      - "7001:7001"   # AdminServer (HTTP + T3)
+      - "5556:5556"   # Node Manager
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:7001/console || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 30
+      start_period: 180s

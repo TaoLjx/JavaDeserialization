@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d \"D:\\\\environment\\\\products\\\\java\\\\Hessian\")",
+      "Bash(mvn compile *)",
+      "Bash(jar tf *)"
+    ]
+  }
+}

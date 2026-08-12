@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # ================ ZooKeeper (no auth - vulnerable) ================
+  zookeeper:
+    image: zookeeper:3.4.14
+    container_name: dubbo-lab-zk
+    ports:
+      - "2181:2181"
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_SERVERS: server.1=0.0.0.0:2888:3888
+      ZOO_4LW_COMMANDS_WHITELIST: "*"
+    volumes:
+      - ./zookeeper/zoo.cfg:/conf/zoo.cfg
+      - zk-data:/data
+      - zk-datalog:/datalog
+    networks:
+      - dubbo-lab-net
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo ruok | nc -w 2 localhost 2181 | grep imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ================ Nacos (no auth - vulnerable) ================
+  nacos:
+    image: nacos/nacos-server:1.4.2
+    container_name: dubbo-lab-nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      NACOS_SERVER_PORT: 8848
+      SPRING_SECURITY_ENABLED: "false"
+    volumes:
+      - ./nacos/application.properties:/home/nacos/conf/application.properties
+    networks:
+      - dubbo-lab-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/v1/console/health/readiness"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ================ Dubbo Admin (default creds) ================
+  dubbo-admin:
+    image: apache/dubbo-admin:0.4.0
+    container_name: dubbo-lab-admin
+    ports:
+      - "38080:38080"
+    environment:
+      admin.registry.address: zookeeper://zookeeper:2181
+      admin.config-center: zookeeper://zookeeper:2181
+      admin.metadata-report.address: zookeeper://zookeeper:2181
+      admin.root.user: root
+      admin.root.password: root
+      admin.guest.user: guest
+      admin.guest.password: guest
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    networks:
+      - dubbo-lab-net
+
+  # ================ Attacker Callback Server ================
+  attacker-callback:
+    build:
+      context: ./attacker
+      dockerfile: Dockerfile
+    container_name: dubbo-lab-attacker
+    ports:
+      - "9999:9999"
+      - "5555:5555/udp"
+    networks:
+      - dubbo-lab-net
+
+networks:
+  dubbo-lab-net:
+    driver: bridge
+
+volumes:
+  zk-data:
+  zk-datalog:

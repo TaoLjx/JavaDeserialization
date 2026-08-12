@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"D:/environment/products/java/Weblogic/demo-cve-2017-10271/src/main/java/org/example/cve2017\")",
+      "Bash(mkdir -p \"D:/environment/products/java/Weblogic/demo-cve-2017-10271/src/main/resources\")",
+      "Bash(mkdir -p \"D:/environment/products/java/Weblogic/demo-cve-2020-2555/src/main/java/org/example/cve2020\")",
+      "Bash(mkdir -p \"D:/environment/products/java/Weblogic/demo-cve-2020-2555/src/main/resources\")",
+      "Bash(mkdir -p \"D:/environment/products/java/Weblogic/demo-cve-2023-21839/src/main/java/org/example/cve2023\")",
+      "Bash(mvn compile *)"
+    ]
+  }
+}

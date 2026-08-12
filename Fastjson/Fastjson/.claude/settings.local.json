@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export JAVA_HOME=\"C:/Users/ljx/.jdks/openjdk-25.0.1\")",
+      "Bash(mvn clean *)",
+      "Bash(jar tf *)"
+    ]
+  }
+}

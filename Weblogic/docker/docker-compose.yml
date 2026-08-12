@@ -1,0 +1,78 @@
+# Weblogic 漏洞复现环境 — Docker Compose
+#
+# 使用方式:
+#   docker-compose up -d weblogic-1036    # 启动 10.3.6 版本
+#   docker-compose up -d weblogic-1213    # 启动 12.1.3 版本
+#   docker-compose up -d                  # 启动所有版本
+#
+# 注意:
+#   - Weblogic 启动需要 3-5 分钟 (首次初始化更久)
+#   - 管理控制台: http://localhost:7001/console
+#   - 默认账号: weblogic / weblogic123 (如果适用)
+#   - 漏洞端点通常在 /wls-wsat/, /_async/, /bea_wls_internal/ 路径
+
+version: "3.8"
+
+services:
+  # =============================================
+  # Weblogic 10.3.6.0 — 经典漏洞版本
+  # 受影响 CVE:
+  #   CVE-2017-10271 (wls-wsat XMLDecoder)
+  #   CVE-2017-3506  (wls-wsat XMLDecoder)
+  #   CVE-2019-2725  (_async XMLDecoder)
+  #   CVE-2020-14882 (Console auth bypass)
+  # =============================================
+  weblogic-1036:
+    image: vulhub/weblogic:10.3.6.0-2017
+    container_name: weblogic-10.3.6
+    ports:
+      - "7001:7001"   # WebLogic 主端口 (HTTP + T3)
+      - "7002:7002"   # SSL 端口
+    environment:
+      - DEBUG_MEM=1024m
+      - debugFlag=true
+
+  # =============================================
+  # Weblogic 12.1.3.0
+  # 受影响 CVE:
+  #   CVE-2017-10271 (wls-wsat XMLDecoder)
+  #   CVE-2019-2725  (_async XMLDecoder)
+  #   CVE-2020-14882 (Console auth bypass)
+  # =============================================
+  weblogic-1213:
+    image: vulhub/weblogic:12.1.3.0-2018
+    container_name: weblogic-12.1.3
+    ports:
+      - "8001:7001"
+      - "8002:7002"
+    environment:
+      - DEBUG_MEM=1024m
+
+  # =============================================
+  # Weblogic 12.2.1.3.0
+  # 受影响 CVE:
+  #   CVE-2020-2555  (Coherence T3 deserialization)
+  #   CVE-2020-2883  (Coherence IIOP deserialization)
+  #   CVE-2023-21839 (IIOP JNDI injection)
+  #   CVE-2020-14882 (Console auth bypass)
+  # =============================================
+  weblogic-12213:
+    image: vulhub/weblogic:12.2.1.3-2019
+    container_name: weblogic-12.2.1.3
+    ports:
+      - "9001:7001"
+      - "9002:7002"
+    environment:
+      - DEBUG_MEM=1024m
+
+  # =============================================
+  # 恶意 LDAP 服务器 — 用于 JNDI 注入攻击
+  # =============================================
+  jndi-exploit:
+    image: openjdk:8-jre-slim
+    container_name: jndi-ldap-server
+    ports:
+      - "1389:1389"   # LDAP
+      - "8888:8888"   # HTTP (托管恶意 class)
+    command: >
+      bash -c "echo 'JNDI Exploit Server — 使用 JNDIExploit 或 marshalsec 工具' && tail -f /dev/null"
